@@ -126,7 +126,7 @@ h1 {
 
 .duo {
   align-self: end;
-  width: clamp(108px, 26vw, 200px);
+  width: clamp(150px, 44vw, 300px);
   height: auto;
   margin-bottom: -6px;
   filter: drop-shadow(0 14px 18px color-mix(in srgb, var(--bw-ink) 18%, transparent));
@@ -319,7 +319,7 @@ h1 {
     min-height: 100dvh;
     padding-bottom: 28px;
   }
-  .intro { grid-template-columns: minmax(0, 1fr) clamp(140px, 13vw, 210px); align-items: end; }
+  .intro { grid-template-columns: minmax(0, 1fr) clamp(220px, 21vw, 330px); align-items: end; }
   .duo { width: 100%; }
   .foot { grid-column: 1 / -1; align-self: end; }
   .card { min-height: 88px; padding: 18px 22px 18px 18px; }

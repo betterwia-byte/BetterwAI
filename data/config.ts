@@ -19,10 +19,8 @@ export interface Link {
 
 export interface Profile {
   name: string;
-  kicker: string;
   /** Titre en trois morceaux : avant, mot surligne en jaune, apres */
   headline: { before: string; highlight: string; after: string };
-  bio: string;
   hint: string;
   image: { src: string; width: number; height: number; alt: string };
 }
@@ -36,9 +34,7 @@ export interface Config {
 const config: Config = {
   profile: {
     name: "BetterwAI",
-    kicker: "Dossier · Mes liens",
     headline: { before: "Suis l’", highlight: "enquête", after: " partout." },
-    bio: "Des agents IA spécialisés, pour des besoins réels. Écho et Atlas te montrent tout ce qu’ils trouvent en chemin.",
     hint: "Choisis ta piste ↓",
     image: {
       src: "/images/duo-pose-carnet.webp",

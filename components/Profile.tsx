@@ -9,7 +9,6 @@ export default function Profile() {
   return (
     <header className="intro">
       <div>
-        <p className="kicker">{profile.kicker}</p>
         <p className="logo" aria-label={profile.name}>
           Betterw<span>AI</span>
         </p>
@@ -18,7 +17,6 @@ export default function Profile() {
           <span className="mark">{headline.highlight}</span>
           {headline.after}
         </h1>
-        <p className="lead">{profile.bio}</p>
         <p className="note">{profile.hint}</p>
       </div>
       <Image
@@ -27,7 +25,7 @@ export default function Profile() {
         width={image.width}
         height={image.height}
         alt={image.alt}
-        sizes="(min-width: 900px) 210px, 26vw"
+        sizes="(min-width: 900px) 330px, 44vw"
         priority
       />
     </header>

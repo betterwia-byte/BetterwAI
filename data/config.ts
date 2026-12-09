@@ -21,7 +21,6 @@ export interface Profile {
   name: string;
   /** Titre en trois morceaux : avant, mot surligne en jaune, apres */
   headline: { before: string; highlight: string; after: string };
-  hint: string;
   image: { src: string; width: number; height: number; alt: string };
 }
 
@@ -35,7 +34,6 @@ const config: Config = {
   profile: {
     name: "BetterwAI",
     headline: { before: "Suis l’", highlight: "enquête", after: " partout." },
-    hint: "Choisis ta piste ↓",
     image: {
       src: "/images/duo-pose-carnet.webp",
       width: 722,

@@ -17,7 +17,6 @@ export default function Profile() {
           <span className="mark">{headline.highlight}</span>
           {headline.after}
         </h1>
-        <p className="note">{profile.hint}</p>
       </div>
       <Image
         className="duo"

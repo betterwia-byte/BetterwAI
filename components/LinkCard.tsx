@@ -1,42 +1,25 @@
-import { Link } from "@/data/config";
-import config from "@/data/config";
+import type { Link } from "@/data/config";
+import Icon, { Arrow } from "@/components/Icon";
 
-interface LinkCardProps {
-  link: Link;
-}
-
-export default function LinkCard({ link }: LinkCardProps) {
-  const { theme } = config;
-
+/** Une fiche d'enquete : un lien vers un reseau. */
+export default function LinkCard({ link }: { link: Link }) {
   return (
     <a
+      className={link.featured ? "card card--featured" : "card"}
       href={link.url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`
-        block w-full p-4 rounded-xl
-        ${theme.cardBackground}
-        ${theme.cardHover}
-        ${theme.textPrimary}
-        transition-all duration-300 ease-out
-        border border-white/10
-        shadow-lg
-        group
-      `}
     >
-      <div className="flex items-center justify-center gap-3">
-        {/* Icône optionnelle */}
-        {link.icon && (
-          <span className="text-xl group-hover:scale-110 transition-transform">
-            {link.icon}
-          </span>
-        )}
-
-        {/* Titre du lien */}
-        <span className="font-medium text-center">
-          {link.title}
-        </span>
-      </div>
+      <span className="card__icon">
+        <Icon name={link.icon} />
+      </span>
+      <span className="card__text">
+        {link.tag ? <span className="tag">{link.tag}</span> : <span className="card__num" aria-hidden="true" />}
+        <span className="card__title">{link.title}</span>
+        <span className="card__sub">{link.subtitle}</span>
+      </span>
+      <Arrow />
+      <span className="visually-hidden">(nouvel onglet)</span>
     </a>
   );
 }

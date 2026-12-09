@@ -1,108 +1,89 @@
 // ============================================
-// CONFIGURATION CENTRALE - Modifie ici tes infos !
+// CONFIGURATION CENTRALE : modifie ici les textes et les liens.
+// Les couleurs sont dans app/globals.css (bloc :root), les memes que le site BetterwAI.
 // ============================================
+
+export type IconName = "discord" | "youtube" | "tiktok" | "instagram" | "facebook";
 
 export interface Link {
   title: string;
+  /** Petite phrase sous le titre */
+  subtitle: string;
   url: string;
-  icon?: string; // Emoji ou nom d'icône
-}
-
-export interface Social {
-  platform: string;
-  url: string;
-  icon: string;
+  icon: IconName;
+  /** true = grande fiche noire mise en avant (une seule) */
+  featured?: boolean;
+  /** Etiquette jaune au-dessus du titre, ex. "Nouveau" */
+  tag?: string;
 }
 
 export interface Profile {
   name: string;
-  title: string;
-  bio?: string;
-  avatar: string;
-}
-
-export interface Theme {
-  background: string; // Classe Tailwind pour le fond
-  cardBackground: string;
-  cardHover: string;
-  textPrimary: string;
-  textSecondary: string;
-  accent: string;
+  kicker: string;
+  /** Titre en trois morceaux : avant, mot surligne en jaune, apres */
+  headline: { before: string; highlight: string; after: string };
+  bio: string;
+  hint: string;
+  image: { src: string; width: number; height: number; alt: string };
 }
 
 export interface Config {
   profile: Profile;
   links: Link[];
-  socials: Social[];
-  theme: Theme;
+  footer: { left: string; right: string };
 }
 
-// ============================================
-// CONFIGURATION - Personnalise tout ici !
-// ============================================
-
 const config: Config = {
-  // Ton profil
   profile: {
     name: "BetterwAI",
-    title: "Créateurs de contenu IA",
-    bio: "Découvre le potentiel de l'IA",
-    avatar: "/avatar.png",
+    kicker: "Dossier · Mes liens",
+    headline: { before: "Suis l’", highlight: "enquête", after: " partout." },
+    bio: "Des agents IA spécialisés, pour des besoins réels. Écho et Atlas te montrent tout ce qu’ils trouvent en chemin.",
+    hint: "Choisis ta piste ↓",
+    image: {
+      src: "/images/duo-pose-carnet.webp",
+      width: 722,
+      height: 1400,
+      alt: "Écho et Atlas, les deux enquêteurs de BetterwAI, carnet à la main.",
+    },
   },
 
-  // Tes liens principaux
   links: [
     {
+      title: "Rejoins le Discord",
+      subtitle: "La communauté : questions, entraide, coulisses.",
+      url: "https://discord.gg/uqfkUEpEKj",
+      icon: "discord",
+      featured: true,
+      tag: "Nouveau",
+    },
+    {
       title: "Ma chaîne YouTube",
-      url: "https://www.youtube.com/channel/UCufMRMZiZLEUZwvO-mu1K4Q",
-    },
-    {
-      title: "Mon TikTok",
-      url: "https://www.tiktok.com/@betterwai0",
-    },
-    {
-      title: "Mon Instagram",
-      url: "https://www.instagram.com/better.wai/",
-    },
-    {
-      title: "Mon Facebook",
-      url: "https://www.facebook.com/profile.php?id=61581472964926",
-    },
-  ],
-
-  // Icônes réseaux sociaux (footer)
-  socials: [
-    {
-      platform: "YouTube",
+      subtitle: "Les vidéos longues, pas à pas.",
       url: "https://www.youtube.com/channel/UCufMRMZiZLEUZwvO-mu1K4Q",
       icon: "youtube",
     },
     {
-      platform: "TikTok",
+      title: "Mon TikTok",
+      subtitle: "L’IA en une minute.",
       url: "https://www.tiktok.com/@betterwai0",
       icon: "tiktok",
     },
     {
-      platform: "Instagram",
+      title: "Mon Instagram",
+      subtitle: "Les découvertes du moment.",
       url: "https://www.instagram.com/better.wai/",
       icon: "instagram",
     },
     {
-      platform: "Facebook",
+      title: "Mon Facebook",
+      subtitle: "Les nouvelles de BetterwAI.",
       url: "https://www.facebook.com/profile.php?id=61581472964926",
       icon: "facebook",
     },
   ],
 
-  // Thème (personnalise les couleurs !)
-  theme: {
-    background: "bg-gradient-to-br from-blue-950 via-blue-900 to-cyan-900",
-    cardBackground: "bg-white/10 backdrop-blur-sm",
-    cardHover: "hover:bg-white/20 hover:scale-[1.02]",
-    textPrimary: "text-white",
-    textSecondary: "text-white/80",
-    accent: "text-cyan-400",
-  },
+  footer: { left: "© 2026 BetterwAI", right: "Écho & Atlas mènent l’enquête" },
 };
 
 export default config;

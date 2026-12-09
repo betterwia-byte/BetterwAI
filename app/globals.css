@@ -1,29 +1,335 @@
-@import "tailwindcss";
+/*
+ * Page "Mes liens" de BetterwAI : memes couleurs, polices et papier que le site.
+ * Pour changer une couleur, ne modifier que le bloc :root.
+ */
+/* Couleurs du site (src/styles/global.css) : ne changer que ces lignes */
+:root {
+  --bw-bg: #e7e4dc;
+  --bw-surface: #f6f4ef;
+  --bw-grey: #c6c2b8;
+  --bw-ink: #1b1d1d;
+  --bw-accent: #ceb04d;
+  --bw-thread: #a8382b;
+  --bw-ink-soft: color-mix(in oklab, var(--bw-ink) 78%, var(--bw-bg));
+  --bw-mute: color-mix(in oklab, var(--bw-surface) 64%, var(--bw-ink));
+  --bw-line: color-mix(in srgb, var(--bw-ink) 14%, transparent);
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+  --font-title: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-manrope), system-ui, sans-serif;
+  --font-label: var(--font-dm-mono), ui-monospace, monospace;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration: 280ms;
+  --gutter: max(18px, 3.5vw);
+  --card-radius: 14px;
+  --card-shift: 5px;
 }
 
-/* Remove tap highlight on mobile */
-* {
-  -webkit-tap-highlight-color: transparent;
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--bw-ink);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  /* Papier du site : halo clair en haut, lignes de cahier, grain */
+  background-color: var(--bw-bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, color-mix(in srgb, var(--bw-surface) 70%, transparent), transparent 70%),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 35px,
+      color-mix(in srgb, var(--bw-ink) 5.5%, transparent) 35px,
+      color-mix(in srgb, var(--bw-ink) 5.5%, transparent) 36px),
+    url("/images/grain-papier.webp");
+  background-size: 100% 1400px, 100% 36px, 360px 360px;
+  background-repeat: no-repeat, repeat, repeat;
+  background-blend-mode: normal, normal, multiply;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+.page {
+  display: grid;
+  gap: clamp(28px, 4vw, 64px);
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 72px) var(--gutter) 40px;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+/* ---------- En-tete : le dossier ---------- */
+.intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bw-ink-soft);
+}
+.kicker::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bw-thread);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bw-thread) 22%, transparent);
+}
+
+.logo {
+  display: block;
+  margin: 0 0 14px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.logo span {
+  margin-left: 0.02em;
+  color: var(--bw-accent);
+  -webkit-text-stroke: 0.045em var(--bw-ink);
+  paint-order: stroke fill;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 1.2rem + 5.2vw, 5.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+.mark {
+  font-style: italic;
+  background: linear-gradient(transparent 60%, var(--bw-accent) 60%, var(--bw-accent) 90%, transparent 90%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.lead {
+  max-width: 34ch;
+  margin: 18px 0 0;
+  color: var(--bw-ink-soft);
+  font-size: clamp(1.05rem, 0.98rem + 0.4vw, 1.3rem);
+}
+
+.duo {
+  align-self: end;
+  width: clamp(108px, 26vw, 200px);
+  height: auto;
+  margin-bottom: -6px;
+  filter: drop-shadow(0 14px 18px color-mix(in srgb, var(--bw-ink) 18%, transparent));
+}
+
+.note {
+  margin: 20px 0 0;
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--bw-ink-soft);
+}
+
+/* ---------- Les liens : des fiches d'enquete ---------- */
+.links {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: fiche;
+}
+
+.card {
+  --card-bg: var(--bw-surface);
+  --card-fg: var(--bw-ink);
+  --card-soft: var(--bw-ink-soft);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 78px;
+  padding: 14px 18px 14px 14px;
+  border: 1.5px solid var(--bw-ink);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  color: var(--card-fg);
+  text-decoration: none;
+  box-shadow: 0 0 0 var(--bw-ink);
+  transition:
+    transform var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out);
+}
+.card:hover {
+  transform: translate(calc(var(--card-shift) * -1), calc(var(--card-shift) * -1));
+  box-shadow: var(--card-shift) var(--card-shift) 0 var(--bw-ink);
+}
+.card:active {
+  transform: translate(-1px, -1px);
+  box-shadow: 1px 1px 0 var(--bw-ink);
+  transition-duration: 80ms;
+}
+.card:focus-visible {
+  outline: 3px solid var(--bw-accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--bw-ink);
+}
+
+.card__icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--card-fg) 8%, transparent);
+  transition: transform var(--duration) var(--ease-out), background-color var(--duration) ease;
+}
+.card:hover .card__icon {
+  transform: rotate(-6deg);
+  background: var(--bw-accent);
+  color: var(--bw-ink);
+}
+.card__icon svg { width: 26px; height: 26px; }
+
+.card__text { display: grid; gap: 2px; min-width: 0; }
+.card__num {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--card-soft);
+}
+.card { counter-increment: fiche; }
+.card__num::before { content: "Fiche " counter(fiche, decimal-leading-zero); }
+.card__title {
+  font-weight: 800;
+  font-size: 1.12rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.card__sub {
+  color: var(--card-soft);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.card__arrow {
+  width: 22px;
+  height: 22px;
+  transition: transform var(--duration) var(--ease-out);
+}
+.card:hover .card__arrow { transform: translateX(4px); }
+
+/* Discord, la nouveaute : fiche encre, punaise rouge, etiquette jaune */
+.card--featured {
+  --card-bg: var(--bw-ink);
+  --card-fg: var(--bw-surface);
+  --card-soft: var(--bw-mute);
+  min-height: 104px;
+  padding-block: 20px;
+  border-color: var(--bw-ink);
+}
+.card--featured:hover { box-shadow: var(--card-shift) var(--card-shift) 0 var(--bw-accent); }
+.card--featured .card__icon {
+  width: 58px;
+  height: 58px;
+  background: var(--bw-accent);
+  color: var(--bw-ink);
+}
+.card--featured .card__title {
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);
+  letter-spacing: -0.02em;
+}
+.card--featured::before {
+  /* punaise */
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d9685a, var(--bw-thread) 60%);
+  box-shadow: 0 2px 3px color-mix(in srgb, var(--bw-ink) 40%, transparent);
+}
+.tag {
+  display: inline-block;
+  justify-self: start;
+  margin-bottom: 4px;
+  padding: 2px 8px;
   border-radius: 4px;
+  background: var(--bw-accent);
+  color: var(--bw-ink);
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--bw-line);
+  font-family: var(--font-label);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--bw-ink-soft);
 }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Arrivee des fiches, l'une apres l'autre */
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.links li { animation: arrive 520ms var(--ease-out) both; }
+.links li:nth-child(2) { animation-delay: 70ms; }
+.links li:nth-child(3) { animation-delay: 140ms; }
+.links li:nth-child(4) { animation-delay: 210ms; }
+.links li:nth-child(5) { animation-delay: 280ms; }
+
+/* Grand ecran : le titre a gauche, les fiches a droite */
+@media (min-width: 900px) {
+  .page {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    min-height: 100dvh;
+    padding-bottom: 28px;
+  }
+  .intro { grid-template-columns: minmax(0, 1fr) clamp(140px, 13vw, 210px); align-items: end; }
+  .duo { width: 100%; }
+  .foot { grid-column: 1 / -1; align-self: end; }
+  .card { min-height: 88px; padding: 18px 22px 18px 18px; }
+  .card--featured { min-height: 118px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links li { animation: none; }
+  .card, .card__icon, .card__arrow { transition: none; }
+  .card:hover { transform: none; }
+  .card:hover .card__icon { transform: none; }
+}
+  

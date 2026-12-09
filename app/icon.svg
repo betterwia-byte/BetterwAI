@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- BetterwAI (17/11/2026) : le chapeau melon d'ATLAS, jaune sur fond encre. Provisoire en attendant le logo officiel. -->
+  <rect width="64" height="64" rx="14" fill="#1b1d1d"/>
+  <path d="M19 40c0-15 5.6-23 13-23s13 8 13 23z" fill="#ceb04d"/>
+  <rect x="19" y="34.5" width="26" height="4.5" fill="#7a6322"/>
+  <ellipse cx="32" cy="42" rx="22" ry="5" fill="#ceb04d"/>
+</svg>

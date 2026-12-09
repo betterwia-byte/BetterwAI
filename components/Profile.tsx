@@ -1,38 +1,35 @@
 import Image from "next/image";
 import config from "@/data/config";
 
+/** En-tete : logo, grand titre, phrase, Echo et Atlas. */
 export default function Profile() {
-  const { profile, theme } = config;
+  const { profile } = config;
+  const { headline, image } = profile;
 
   return (
-    <div className="flex flex-col items-center text-center mb-8">
-      {/* Avatar */}
-      <div className="relative w-28 h-28 mb-4">
-        <Image
-          src={profile.avatar}
-          alt={profile.name}
-          fill
-          className="rounded-full object-cover border-4 border-white/30 shadow-xl"
-          priority
-        />
-      </div>
-
-      {/* Nom */}
-      <h1 className={`text-2xl font-bold ${theme.textPrimary} mb-1`}>
-        {profile.name}
-      </h1>
-
-      {/* Titre */}
-      <p className={`text-lg ${theme.accent} font-medium mb-2`}>
-        {profile.title}
-      </p>
-
-      {/* Bio */}
-      {profile.bio && (
-        <p className={`${theme.textSecondary} max-w-xs text-sm`}>
-          {profile.bio}
+    <header className="intro">
+      <div>
+        <p className="kicker">{profile.kicker}</p>
+        <p className="logo" aria-label={profile.name}>
+          Betterw<span>AI</span>
         </p>
-      )}
-    </div>
+        <h1>
+          {headline.before}
+          <span className="mark">{headline.highlight}</span>
+          {headline.after}
+        </h1>
+        <p className="lead">{profile.bio}</p>
+        <p className="note">{profile.hint}</p>
+      </div>
+      <Image
+        className="duo"
+        src={image.src}
+        width={image.width}
+        height={image.height}
+        alt={image.alt}
+        sizes="(min-width: 900px) 210px, 26vw"
+        priority
+      />
+    </header>
   );
 }
